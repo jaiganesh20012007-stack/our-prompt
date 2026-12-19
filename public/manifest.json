@@ -1,0 +1,17 @@
+{
+  "name": "OurPrompt — Discover. Copy. Create.",
+  "short_name": "OurPrompt",
+  "description": "Pinterest-style AI image prompt discovery, organization, and sharing platform.",
+  "start_url": "/home",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#6366F1",
+  "icons": [
+    {
+      "src": "/icons/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

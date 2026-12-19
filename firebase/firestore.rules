@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidPromptCreate() {
+      let data = request.resource.data;
+      return data.keys().hasAll([
+        'title', 'description', 'category', 'tags',
+        'image', 'prompt', 'userId', 'username', 'isPublic'
+      ])
+      && data.userId == request.auth.uid
+      && data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+      && data.prompt is string && data.prompt.size() >= 5 && data.prompt.size() <= 15000
+      && data.category is string && data.category.size() >= 1
+      && data.tags is list && data.tags.size() <= 20
+      && data.isPublic is bool;
+    }
+
+    function isEngagementOnlyUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.hasOnly(['likes', 'updatedAt']) ||
+             changed.hasOnly(['copies', 'updatedAt']) ||
+             changed.hasOnly(['likes']) ||
+             changed.hasOnly(['copies']);
+    }
+
+    // User Profiles & Private Subcollections
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+
+      match /savedPrompts/{promptId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /likedPrompts/{promptId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /recentSearches/{searchId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Prompts Collection
+    match /prompts/{promptId} {
+      allow read: if resource.data.isPublic == true || isOwner(resource.data.userId);
+      allow create: if isSignedIn() && isValidPromptCreate();
+      allow update: if (isOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId)
+                    || (isSignedIn() && resource.data.isPublic == true && isEngagementOnlyUpdate());
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    // Categories Collection
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Collections (Pinterest-style Boards)
+    match /collections/{collectionId} {
+      allow read: if resource.data.isPublic == true || isOwner(resource.data.userId);
+      allow create: if isSignedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() >= 1
+                    && request.resource.data.name.size() <= 80;
+      allow update: if isOwner(resource.data.userId)
+                    && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(resource.data.userId);
+    }
+  }
+}

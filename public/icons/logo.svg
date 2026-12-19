@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="opGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="60%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#22C55E" />
+    </linearGradient>
+    <linearGradient id="opInner" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
+    </linearGradient>
+  </defs>
+  <!-- Prompt Bubble Base -->
+  <path d="M24 20C15.1634 20 8 27.1634 8 36V76C8 84.8366 15.1634 92 24 92H36L28 110L56 92H96C104.837 92 112 84.8366 112 76V36C112 27.1634 104.837 20 96 20H24Z" fill="url(#opGrad)" />
+  <path d="M24 22C16.268 22 10 28.268 10 36V76C10 83.732 16.268 90 24 90H39.1L32.8 104.2L55.3 90H96C103.732 90 110 83.732 110 76V36C110 28.268 103.732 22 96 22H24Z" stroke="url(#opInner)" stroke-width="2" />
+  <!-- OP Monogram -->
+  <circle cx="44" cy="56" r="14" stroke="#FFFFFF" stroke-width="7.5" />
+  <path d="M68 71V41H81C87.6274 41 93 46.3726 93 53C93 59.6274 87.6274 65 81 65H68" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- AI Sparkle -->
+  <path d="M96 30L98.2 35.8L104 38L98.2 40.2L96 46L93.8 40.2L88 38L93.8 35.8L96 30Z" fill="#22C55E" />
+</svg>
